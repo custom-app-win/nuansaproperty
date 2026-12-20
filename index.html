@@ -1,561 +1,628 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Selviana Nuansa — Nuansa Property & Konsultan Properti Profesional</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Playfair Display (Serif) + Inter (Sans) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        obsidian: '#0B0B0B',
-                        charcoal: '#161616',
-                        cream: '#F4F3EF',
-                        silver: '#A3A3A0',
-                        gold: '#C8A355',
-                        borderlight: '#E2E0D8',
-                        borderdark: '#2A2A2A',
-                    }
-                }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sedang Dalam Pengembangan — NAMA BRAND</title>
+  <meta name="description" content="Situs web kami sedang dalam tahap pengembangan dan penyempurnaan. Segera hadir dengan pengalaman terbaik." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            amberGlow: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
             }
+          }
         }
-    </script>
-    <style>
-        /* Custom Editorial Scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0B0B0B;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #404040;
-            border-radius: 3px;
-        }
+      }
+    }
+  </script>
 
-        /* Subtle Cinematic Film Grain Overlay */
-        .film-grain {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 50;
-            opacity: 0.03;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-        }
+  <style>
+    /* Variabel Tema CSS untuk transisi halus Mode Gelap & Terang */
+    :root {
+      --bg-primary: #f8fafc;
+      --grid-color: rgba(15, 23, 42, 0.055);
+      --orb-1: rgba(245, 158, 11, 0.14);
+      --orb-2: rgba(59, 130, 246, 0.10);
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(15, 23, 42, 0.08);
+    }
 
-        /* Smooth Scroll Reveal */
-        .reveal {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
+    html.dark {
+      --bg-primary: #0b1120;
+      --grid-color: rgba(148, 163, 184, 0.06);
+      --orb-1: rgba(245, 158, 11, 0.13);
+      --orb-2: rgba(56, 189, 248, 0.09);
+      --glass-bg: rgba(15, 23, 42, 0.62);
+      --glass-border: rgba(148, 163, 184, 0.14);
+    }
 
-        /* Monochrome Cinematic Photo Treatment */
-        .mono-photo {
-            filter: grayscale(100%) contrast(1.06);
-            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
-        }
-        .group:hover .mono-photo {
-            transform: scale(1.04);
-            filter: grayscale(100%) contrast(1.16);
-        }
-    </style>
+    body {
+      background-color: var(--bg-primary);
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* Latar Belakang Blueprint Grid */
+    .blueprint-grid {
+      background-image:
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 35%, transparent 100%);
+    }
+
+    /* Efek Glassmorphism Halus */
+    .glass-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* Animasi Cahaya Gradien Mengambang (Floating Orbs) */
+    @keyframes floatSlow {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(24px, -20px) scale(1.06); }
+    }
+
+    @keyframes floatReverse {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(-26px, 22px) scale(1.05); }
+    }
+
+    /* Animasi Rotasi Roda Gigi Vektor */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinSlowReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    /* Animasi Titik Status Berkedip */
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    /* Animasi Kilau Lembut pada Progress Bar */
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    .orb-1 {
+      background: radial-gradient(circle, var(--orb-1) 0%, transparent 70%);
+      animation: floatSlow 14s ease-in-out infinite;
+    }
+
+    .orb-2 {
+      background: radial-gradient(circle, var(--orb-2) 0%, transparent 70%);
+      animation: floatReverse 18s ease-in-out infinite;
+    }
+
+    .gear-cw {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: spinSlow 22s linear infinite;
+    }
+
+    .gear-ccw {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: spinSlowReverse 15s linear infinite;
+    }
+
+    .status-dot {
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+
+    .progress-fill {
+      background: linear-gradient(90deg, #d97706 0%, #fbbf24 45%, #fde68a 50%, #fbbf24 55%, #d97706 100%);
+      background-size: 200% 100%;
+      animation: shimmer 3.5s linear infinite;
+      transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Aksesibilitas: Hormati preferensi pengurangan animasi */
+    @media (prefers-reduced-motion: reduce) {
+      .orb-1, .orb-2, .gear-cw, .gear-ccw, .status-dot, .progress-fill {
+        animation: none !important;
+      }
+      .progress-fill {
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
-<body class="bg-obsidian text-cream font-sans antialiased selection:bg-gold selection:text-obsidian overflow-x-hidden">
+<body class="min-h-screen text-slate-800 dark:text-slate-100 antialiased selection:bg-amber-500/30 selection:text-amber-900 dark:selection:text-amber-200 overflow-x-hidden relative flex flex-col">
 
-    <!-- Subtle Film Grain Overlay -->
-    <div class="film-grain"></div>
+  <!-- ============================================
+       LATAR BELAKANG ANIMASI (Grid & Floating Orbs)
+       ============================================ -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none" aria-hidden="true">
+    <div class="blueprint-grid absolute inset-0"></div>
+    <div class="orb-1 absolute -top-28 -left-24 w-[420px] h-[420px] sm:w-[540px] sm:h-[540px] rounded-full"></div>
+    <div class="orb-2 absolute -bottom-32 -right-24 w-[400px] h-[400px] sm:w-[520px] sm:h-[520px] rounded-full"></div>
+  </div>
 
-    <!-- Header / Navigation -->
-    <header class="fixed top-0 left-0 right-0 z-40 backdrop-blur-md bg-obsidian/85 border-b border-borderdark/80 transition-all duration-300">
-        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
-            <a href="#cover" class="flex items-center gap-3 group">
-                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-gold/70 bg-black p-0.5 overflow-hidden shrink-0 flex items-center justify-center shadow-md group-hover:border-gold transition-colors">
-                    <img
-                        src="https://raw.githubusercontent.com/custom-app-win/nuansaproperty/refs/heads/main/logo.jpeg"
-                        alt="Logo Nuansa Property"
-                        class="w-full h-full object-cover rounded-full"
-                        onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
-                    >
-                    <svg class="hidden w-full h-full" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Nuansa Property Monogram">
-                        <rect width="100" height="100" fill="#050505"/>
-                        <circle cx="50" cy="50" r="46" fill="none" stroke="#C8A355" stroke-width="2.5"/>
-                        <path d="M35 58 L35 34 L50 45 L50 22 L65 34 L65 58" fill="none" stroke="#C8A355" stroke-width="3" stroke-linejoin="miter"/>
-                        <path d="M44 58 L44 46 L50 41 L56 46 L56 58" fill="none" stroke="#C8A355" stroke-width="2.5"/>
-                        <text x="50" y="72" text-anchor="middle" fill="#FFFFFF" font-family="Playfair Display, serif" font-size="11.5" letter-spacing="2.2" font-weight="600">NUANSA</text>
-                        <line x1="25" y1="80" x2="34" y2="80" stroke="#C8A355" stroke-width="1"/>
-                        <text x="50" y="82.5" text-anchor="middle" fill="#C8A355" font-family="Inter, sans-serif" font-size="5" letter-spacing="2">PROPERTY</text>
-                        <line x1="66" y1="80" x2="75" y2="80" stroke="#C8A355" stroke-width="1"/>
-                    </svg>
-                </div>
-                <div class="leading-tight">
-                    <span class="font-serif text-base sm:text-lg tracking-[0.14em] font-semibold text-cream block">Selviana Nuansa</span>
-                    <span class="text-[9px] uppercase tracking-[0.25em] text-gold block">Nuansa Property</span>
-                </div>
-            </a>
+  <!-- ============================================
+       HEADER: Logo Brand & Toggle Mode Gelap/Terang
+       ============================================ -->
+  <header class="w-full max-w-5xl mx-auto px-5 sm:px-8 pt-6 pb-2 flex items-center justify-between">
+    <!-- KUSTOMISASI: Ubah teks "NAMA BRAND" di bawah ini sesuai nama bisnis/proyek Anda -->
+    <a href="#" class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded-xl p-1">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
+        <!-- Logo Ikon Geometris Minimalis -->
+        <svg class="w-5 h-5 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+          <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+          <line x1="12" y1="22.08" x2="12" y2="12"></line>
+        </svg>
+      </div>
+      <span id="brand-name" class="font-display font-bold tracking-wider text-sm sm:text-base text-slate-900 dark:text-white uppercase">
+        NAMA BRAND
+      </span>
+    </a>
 
-            <nav class="hidden md:flex items-center gap-8 text-[11px] uppercase tracking-[0.2em] text-silver">
-                <a href="#filosofi" class="hover:text-cream transition-colors">Profil & Filosofi</a>
-                <a href="#layanan" class="hover:text-cream transition-colors">Layanan</a>
-                <a href="#galeri" class="hover:text-cream transition-colors">Galeri</a>
-                <a href="#kpr" class="hover:text-cream transition-colors">Simulasi KPR</a>
-                <a href="#kontak" class="text-obsidian bg-cream px-5 py-2.5 hover:bg-gold hover:text-obsidian transition-all rounded-sm font-medium whitespace-nowrap">Konsultasi</a>
-            </nav>
+    <!-- Tombol Toggle Mode Gelap / Terang -->
+    <button
+      id="theme-toggle"
+      type="button"
+      aria-label="Ubah ke mode terang atau gelap"
+      class="glass-card p-2.5 rounded-xl text-slate-700 dark:text-amber-300 hover:border-amber-500/50 dark:hover:border-amber-400/50 transition-all shadow-sm active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 flex items-center gap-2"
+    >
+      <!-- Ikon Matahari (tampil saat mode gelap) -->
+      <svg id="icon-sun" class="w-5 h-5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+      </svg>
+      <!-- Ikon Bulan (tampil saat mode terang) -->
+      <svg id="icon-moon" class="w-5 h-5 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+      <span class="hidden sm:inline text-xs font-medium text-slate-700 dark:text-slate-200" id="theme-label">Terang</span>
+    </button>
+  </header>
 
-            <a href="#kontak" class="md:hidden text-[10px] uppercase tracking-[0.2em] text-obsidian bg-cream px-3.5 py-2 rounded-sm font-medium whitespace-nowrap">
-                Konsultasi
-            </a>
+  <!-- ============================================
+       KONTEN UTAMA
+       ============================================ -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-5 sm:px-8 py-10 sm:py-14 flex flex-col items-center justify-center text-center">
+
+    <!-- Lencana Status -->
+    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-card border-amber-500/30 dark:border-amber-400/25 mb-6 shadow-sm">
+      <span class="relative flex h-2.5 w-2.5" aria-hidden="true">
+        <span class="status-dot absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
+      </span>
+      <span class="text-xs sm:text-sm font-medium tracking-wide text-amber-700 dark:text-amber-300">
+        Sedang Dalam Pengembangan
+      </span>
+    </div>
+
+    <!-- Ilustrasi Vektor Minimal (Roda Gigi Beranimasi) -->
+    <div class="mb-5 relative flex items-center justify-center" aria-hidden="true">
+      <svg class="w-24 h-24 sm:w-28 sm:h-28 text-amber-500 dark:text-amber-400 drop-shadow-sm" viewBox="0 0 120 120" fill="none">
+        <!-- Lingkaran Blueprint Luar -->
+        <circle cx="60" cy="60" r="52" stroke="currentColor" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="4 4"/>
+        <!-- Roda Gigi Besar -->
+        <g class="gear-cw" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="currentColor" fill-opacity="0.1">
+          <path d="M46 28h8l1.6 6.2a22 22 0 0 1 6.1 2.5l5.5-3.3 5.7 5.7-3.3 5.5a22 22 0 0 1 2.5 6.1L78 52.3v8l-6.2 1.6a22 22 0 0 1-2.5 6.1l3.3 5.5-5.7 5.7-5.5-3.3a22 22 0 0 1-6.1 2.5L54 84.6h-8l-1.6-6.2a22 22 0 0 1-6.1-2.5l-5.5 3.3-5.7-5.7 3.3-5.5a22 22 0 0 1-2.5-6.1L22 60.3v-8l6.2-1.6a22 22 0 0 1 2.5-6.1l-3.3-5.5 5.7-5.7 5.5 3.3a22 22 0 0 1 6.1-2.5L46 28z"/>
+          <circle cx="50" cy="56.3" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="50" cy="56.3" r="3" fill="currentColor" stroke="none"/>
+        </g>
+        <!-- Roda Gigi Kecil -->
+        <g class="gear-ccw text-slate-500 dark:text-slate-300" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="currentColor" fill-opacity="0.12">
+          <path d="M84 62h5l1 3.8a12 12 0 0 1 3.4 1.4l3.3-2 3.5 3.5-2 3.3a12 12 0 0 1 1.4 3.4l3.8 1v5l-3.8 1a12 12 0 0 1-1.4 3.4l2 3.3-3.5 3.5-3.3-2a12 12 0 0 1-3.4 1.4l-1 3.8h-5l-1-3.8a12 12 0 0 1-3.4-1.4l-3.3 2-3.5-3.5 2-3.3a12 12 0 0 1-1.4-3.4l-3.8-1v-5l3.8-1a12 12 0 0 1 1.4-3.4l-2-3.3 3.5-3.5 3.3 2a12 12 0 0 1 3.4-1.4L84 62z"/>
+          <circle cx="86.5" cy="78.9" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Judul Utama -->
+    <h1 class="font-display font-extrabold text-3xl sm:text-5xl md:text-[3.35rem] leading-[1.15] tracking-tight text-slate-900 dark:text-white max-w-2xl">
+      Sesuatu yang Hebat Sedang Kami Bangun
+    </h1>
+
+    <!-- Deskripsi Singkat -->
+    <p class="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
+      Kami sedang menyempurnakan setiap detail situs web ini untuk menghadirkan pengalaman terbaik bagi Anda. Terima kasih telah bersabar—kami akan segera meluncur!
+    </p>
+
+    <!-- ============================================
+         HITUNG MUNDUR (COUNTDOWN TIMER)
+         ============================================ -->
+    <section aria-label="Hitung mundur peluncuran" class="w-full max-w-2xl mt-9">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+        <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center shadow-sm">
+          <span id="cd-days" class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white tabular-nums tracking-tight">30</span>
+          <span class="mt-1 text-xs font-medium uppercase tracking-widest text-slate-500 dark:text-slate-400">Hari</span>
         </div>
-    </header>
-
-    <!-- 1. HERO / COVER SECTION -->
-    <section id="cover" class="relative min-h-screen flex flex-col justify-center items-center pt-28 pb-16 px-5 sm:px-8 bg-obsidian overflow-hidden">
-        <div class="absolute inset-0 pointer-events-none opacity-15">
-            <div class="max-w-6xl mx-auto h-full border-x border-silver/25 flex justify-between">
-                <div class="w-px h-full bg-silver/20 hidden md:block"></div>
-                <div class="w-px h-full bg-silver/20 hidden md:block"></div>
-            </div>
+        <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center shadow-sm">
+          <span id="cd-hours" class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white tabular-nums tracking-tight">00</span>
+          <span class="mt-1 text-xs font-medium uppercase tracking-widest text-slate-500 dark:text-slate-400">Jam</span>
         </div>
-
-        <div class="relative z-10 max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-            <!-- Left: Editorial Typography -->
-            <div class="lg:col-span-6 text-center lg:text-left order-2 lg:order-1 reveal">
-                <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.35em] text-gold mb-4 flex items-center justify-center lg:justify-start gap-3">
-                    <span class="w-8 h-px bg-gold/70"></span>
-                    <span>Nuansa Property</span>
-                </p>
-                <h1 class="font-serif text-4xl sm:text-6xl lg:text-6xl font-medium tracking-[0.03em] text-cream leading-[1.08] mb-4">
-                    Selviana Nuansa
-                </h1>
-                <p class="font-serif italic text-xl sm:text-2xl text-silver mb-6 tracking-wide">
-                    Konsultan Properti Profesional
-                </p>
-                <p class="text-sm sm:text-base text-silver/90 font-light leading-relaxed max-w-md mx-auto lg:mx-0 mb-9 border-l-0 lg:border-l border-gold/50 lg:pl-5">
-                    Mengedepankan <span class="text-cream font-normal">pertimbangan matang</span> sebelum membeli hunian—membantu Anda mengambil keputusan properti yang aman, terukur, dan bernilai jangka panjang.
-                </p>
-
-                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                    <a href="#filosofi" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-cream text-obsidian px-8 py-3.5 text-xs uppercase tracking-[0.2em] font-medium hover:bg-gold hover:text-obsidian transition-colors rounded-sm whitespace-nowrap">
-                        <span>Kenali Pendekatan Kami</span>
-                        <i data-lucide="arrow-down" class="w-3.5 h-3.5 shrink-0"></i>
-                    </a>
-                    <a href="#kontak" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-borderdark text-cream px-7 py-3.5 text-xs uppercase tracking-[0.2em] hover:border-gold hover:text-gold transition-colors rounded-sm whitespace-nowrap">
-                        <span>Jadwalkan Diskusi</span>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Right: Fit-to-Wide 9:16 Monochrome Portrait -->
-            <div class="lg:col-span-6 w-full order-1 lg:order-2 reveal">
-                <div class="w-full aspect-[9/16] bg-charcoal border border-gold/30 rounded-sm overflow-hidden relative shadow-2xl group">
-                    <img
-                        src="https://raw.githubusercontent.com/custom-app-win/nuansaproperty/refs/heads/main/poto.jpeg"
-                        alt="Selviana Nuansa — Nuansa Property & Konsultan Properti Profesional"
-                        class="w-full h-full object-cover object-top mono-photo"
-                        onerror="this.src='https://placehold.co/900x1600/181818/EAEAEA?text=SELVIANA+NUANSA%0A(Rasio+9:16)'"
-                    />
-                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian/70 via-transparent to-transparent pointer-events-none"></div>
-                    <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between text-cream">
-                        <span class="font-serif italic text-xl leading-none">Selviana Nuansa</span>
-                        <span class="text-[10px] uppercase tracking-[0.25em] text-gold">Nuansa Property</span>
-                    </div>
-                </div>
-            </div>
+        <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center shadow-sm">
+          <span id="cd-minutes" class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white tabular-nums tracking-tight">00</span>
+          <span class="mt-1 text-xs font-medium uppercase tracking-widest text-slate-500 dark:text-slate-400">Menit</span>
         </div>
+        <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center shadow-sm">
+          <span id="cd-seconds" class="font-display font-extrabold text-3xl sm:text-4xl text-amber-600 dark:text-amber-400 tabular-nums tracking-tight">00</span>
+          <span class="mt-1 text-xs font-medium uppercase tracking-widest text-slate-500 dark:text-slate-400">Detik</span>
+        </div>
+      </div>
     </section>
 
-    <!-- 2. PROFIL & FILOSOFI SECTION -->
-    <section id="filosofi" class="bg-cream text-obsidian py-24 sm:py-32 px-5 sm:px-8 border-y border-borderlight">
-        <div class="max-w-6xl mx-auto">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-                <div class="lg:col-span-5 reveal">
-                    <p class="text-[10px] uppercase tracking-[0.3em] text-obsidian/55 mb-3">01 / Profil & Filosofi</p>
-                    <h2 class="font-serif text-4xl sm:text-5xl font-medium leading-tight tracking-tight mb-6">
-                        Membeli hunian bukan sekadar transaksi, melainkan keputusan hidup.
-                    </h2>
-                    <div class="w-16 h-px bg-gold mb-6"></div>
-                    <p class="text-sm leading-relaxed text-obsidian/75 font-light mb-4">
-                        Bersama <strong>Nuansa Property</strong> dan konsultan properti profesional, <strong>Selviana Nuansa</strong> telah membantu banyak klien dan keluarga menemukan hunian impian mereka tanpa rasa terburu-buru.
-                    </p>
-                    <p class="text-sm leading-relaxed text-obsidian/75 font-light">
-                        Dengan analisis yang objektif, verifikasi legalitas dan lokasi yang ketat, serta perencanaan nilai jangka panjang, setiap langkah pembelian Anda dirancang dengan tenang dan penuh keyakinan.
-                    </p>
-                </div>
+    <!-- ============================================
+         PROGRESS BAR PENGEMBANGAN
+         ============================================ -->
+    <section aria-label="Progres pengembangan" class="w-full max-w-xl mt-8 glass-card rounded-2xl p-5 sm:p-6 shadow-sm text-left">
+      <div class="flex items-center justify-between mb-3">
+        <span class="text-sm font-semibold text-slate-800 dark:text-slate-200">Progres Pengembangan</span>
+        <span id="progress-label" class="text-sm font-display font-bold text-amber-600 dark:text-amber-400 tabular-nums">78%</span>
+      </div>
 
-                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-8 lg:pl-8 reveal">
-                    <div class="border-t border-obsidian/20 pt-6">
-                        <span class="font-serif text-3xl text-gold block mb-2">01</span>
-                        <h3 class="font-serif text-2xl font-medium mb-2">Analisis Profesional</h3>
-                        <p class="text-xs sm:text-sm text-obsidian/70 leading-relaxed font-light">
-                            Menimbang kebutuhan keluarga, kualitas bangunan, serta perbandingan harga pasar wajar agar Anda mendapatkan keputusan yang paling rasional.
-                        </p>
-                    </div>
-                    <div class="border-t border-obsidian/20 pt-6">
-                        <span class="font-serif text-3xl text-gold block mb-2">02</span>
-                        <h3 class="font-serif text-2xl font-medium mb-2">Verifikasi Legal & Lokasi</h3>
-                        <p class="text-xs sm:text-sm text-obsidian/70 leading-relaxed font-light">
-                            Pemeriksaan menyeluruh atas dokumen sertifikat, perizinan (PBG/IMB), aksesibilitas, serta kenyamanan ekosistem lingkungan sekitar.
-                        </p>
-                    </div>
-                    <div class="border-t border-obsidian/20 pt-6">
-                        <span class="font-serif text-3xl text-gold block mb-2">03</span>
-                        <h3 class="font-serif text-2xl font-medium mb-2">Kenyamanan Finansial</h3>
-                        <p class="text-xs sm:text-sm text-obsidian/70 leading-relaxed font-light">
-                            Menyesuaikan skema pembayaran dan cicilan KPR dengan arus kas bulanan sehingga hunian impian tetap terasa ringan dan nyaman.
-                        </p>
-                    </div>
-                    <div class="border-t border-obsidian/20 pt-6">
-                        <span class="font-serif text-3xl text-gold block mb-2">04</span>
-                        <h3 class="font-serif text-2xl font-medium mb-2">Nilai Jangka Panjang</h3>
-                        <p class="text-xs sm:text-sm text-obsidian/70 leading-relaxed font-light">
-                            Memetakan potensi pertumbuhan kawasan dan apresiasi aset di masa depan sebagai perlindungan nilai investasi keluarga Anda.
-                        </p>
-                    </div>
-                </div>
-            </div>
+      <!-- Bar Track -->
+      <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800/90 rounded-full overflow-hidden">
+        <div id="progress-bar" class="progress-fill h-full rounded-full" style="width: 0%;"></div>
+      </div>
+
+      <!-- Indikator Tahapan -->
+      <div class="grid grid-cols-3 gap-2 mt-4 text-[11px] sm:text-xs">
+        <div class="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-medium">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span>Perencanaan</span>
         </div>
+        <div class="flex items-center justify-center gap-1.5 text-amber-700 dark:text-amber-400 font-medium text-center">
+          <span class="w-2 h-2 rounded-full bg-amber-500 status-dot shrink-0"></span>
+          <span>Desain &amp; Dev</span>
+        </div>
+        <div class="flex items-center justify-end gap-1.5 text-slate-500 dark:text-slate-400 font-medium text-right">
+          <span class="w-2 h-2 rounded-full border border-slate-400 dark:border-slate-500 shrink-0"></span>
+          <span>Pengujian Akhir</span>
+        </div>
+      </div>
     </section>
 
-    <!-- 3. LAYANAN UTAMA SECTION -->
-    <section id="layanan" class="bg-obsidian text-cream py-24 sm:py-32 px-5 sm:px-8">
-        <div class="max-w-6xl mx-auto">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 reveal">
-                <div>
-                    <p class="text-[10px] uppercase tracking-[0.3em] text-gold mb-3">02 / Layanan Utama</p>
-                    <h2 class="font-serif text-4xl sm:text-5xl font-medium tracking-tight">
-                        Pendampingan Menyeluruh<br>Bersama Nuansa Property.
-                    </h2>
-                </div>
-                <p class="text-xs sm:text-sm text-silver max-w-sm font-light leading-relaxed">
-                    Empat layanan inti yang dirancang untuk memastikan proses kepemilikan hunian Anda berjalan transparan, aman, dan memuaskan.
-                </p>
-            </div>
+    <!-- ============================================
+         FORMULIR NOTIFIKASI EMAIL
+         ============================================ -->
+    <section aria-label="Pendaftaran notifikasi peluncuran" class="w-full max-w-xl mt-8">
+      <div class="glass-card rounded-2xl p-5 sm:p-6 shadow-sm">
+        <h2 class="font-display font-semibold text-base sm:text-lg text-slate-900 dark:text-white">
+          Dapatkan pemberitahuan saat kami meluncur
+        </h2>
+        <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+          Jadilah yang pertama tahu begitu situs resmi kami sudah dapat diakses.
+        </p>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
-                <div class="bg-charcoal border border-borderdark p-8 sm:p-10 rounded-sm hover:border-gold/50 transition-colors group">
-                    <div class="flex items-start justify-between mb-8">
-                        <i data-lucide="compass" class="w-6 h-6 text-gold stroke-[1.3]"></i>
-                        <span class="font-mono text-[10px] text-silver tracking-widest">LAYANAN 01</span>
-                    </div>
-                    <h3 class="font-serif text-2xl sm:text-3xl mb-3 group-hover:translate-x-1 transition-transform">Konsultasi Pembelian Hunian</h3>
-                    <p class="text-xs sm:text-sm text-silver leading-relaxed font-light">
-                        Diskusi mendalam untuk memetakan gaya hidup, lokasi ideal, dan kurasi pilihan hunian yang paling relevan dengan rencana masa depan Anda.
-                    </p>
-                </div>
+        <!-- Form Input -->
+        <form id="notify-form" novalidate class="mt-4 flex flex-col sm:flex-row gap-3">
+          <label for="email-input" class="sr-only">Alamat email Anda</label>
+          <input
+            id="email-input"
+            type="email"
+            autocomplete="email"
+            placeholder="nama@emailanda.com"
+            class="flex-1 px-4 py-3 rounded-xl bg-white/80 dark:bg-slate-900/70 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/70 focus:border-amber-500 transition-all"
+            required
+          />
+          <button
+            id="submit-btn"
+            type="submit"
+            class="px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-semibold text-sm shadow-lg shadow-amber-500/20 hover:shadow-amber-500/30 active:scale-[0.98] transition-all whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+          >
+            Beri Tahu Saya
+          </button>
+        </form>
 
-                <div class="bg-charcoal border border-borderdark p-8 sm:p-10 rounded-sm hover:border-gold/50 transition-colors group">
-                    <div class="flex items-start justify-between mb-8">
-                        <i data-lucide="trending-up" class="w-6 h-6 text-gold stroke-[1.3]"></i>
-                        <span class="font-mono text-[10px] text-silver tracking-widest">LAYANAN 02</span>
-                    </div>
-                    <h3 class="font-serif text-2xl sm:text-3xl mb-3 group-hover:translate-x-1 transition-transform">Analisa Kelayakan & Nilai Investasi</h3>
-                    <p class="text-xs sm:text-sm text-silver leading-relaxed font-light">
-                        Evaluasi objektif terhadap harga pasar, spesifikasi bangunan, serta potensi kenaikan nilai properti di kawasan tersebut.
-                    </p>
-                </div>
+        <!-- Pesan Error Validasi -->
+        <p id="form-error" role="alert" class="hidden mt-2.5 text-left text-xs font-medium text-rose-600 dark:text-rose-400 flex items-center gap-1.5">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <span id="form-error-text">Mohon masukkan alamat email yang valid.</span>
+        </p>
 
-                <div class="bg-charcoal border border-borderdark p-8 sm:p-10 rounded-sm hover:border-gold/50 transition-colors group">
-                    <div class="flex items-start justify-between mb-8">
-                        <i data-lucide="handshake" class="w-6 h-6 text-gold stroke-[1.3]"></i>
-                        <span class="font-mono text-[10px] text-silver tracking-widest">LAYANAN 03</span>
-                    </div>
-                    <h3 class="font-serif text-2xl sm:text-3xl mb-3 group-hover:translate-x-1 transition-transform">Pendampingan KPR & Negosiasi</h3>
-                    <p class="text-xs sm:text-sm text-silver leading-relaxed font-light">
-                        Strategi negosiasi harga terbaik, perbandingan program bank rekanan, serta pendampingan pemberkasan KPR hingga persetujuan akad.
-                    </p>
-                </div>
-
-                <div class="bg-charcoal border border-borderdark p-8 sm:p-10 rounded-sm hover:border-gold/50 transition-colors group">
-                    <div class="flex items-start justify-between mb-8">
-                        <i data-lucide="shield-check" class="w-6 h-6 text-gold stroke-[1.3]"></i>
-                        <span class="font-mono text-[10px] text-silver tracking-widest">LAYANAN 04</span>
-                    </div>
-                    <h3 class="font-serif text-2xl sm:text-3xl mb-3 group-hover:translate-x-1 transition-transform">Survei & Verifikasi Legalitas</h3>
-                    <p class="text-xs sm:text-sm text-silver leading-relaxed font-light">
-                        Pendampingan survei lapangan, pengecekan kelengkapan sertifikat dan dokumen legalitas, hingga koordinasi notaris saat serah terima kunci.
-                    </p>
-                </div>
-            </div>
+        <!-- Pesan Sukses (State setelah submit) -->
+        <div id="form-success" role="status" class="hidden mt-4 p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-800 dark:text-emerald-300 text-sm flex items-start gap-3 text-left">
+          <svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+          <div>
+            <p class="font-semibold">Terima kasih! Email Anda telah tercatat.</p>
+            <p class="text-xs opacity-90 mt-0.5" id="submitted-email-info">Kami akan segera menghubungi Anda saat situs siap diluncurkan.</p>
+          </div>
         </div>
+
+        <!-- Keterangan Simulasi Frontend -->
+        <p class="mt-3 text-[11px] text-slate-500 dark:text-slate-400">
+          *Catatan: Pengiriman formulir ini bersifat simulasi tampilan (frontend) dan tidak menyimpan data ke server.
+        </p>
+      </div>
     </section>
 
-    <!-- 4. GALERI SECTION (Fit-to-Wide 9:16 Showcase) -->
-    <section id="galeri" class="bg-cream text-obsidian py-24 sm:py-32 px-5 sm:px-8 border-y border-borderlight overflow-hidden">
-        <div class="max-w-6xl mx-auto">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4 reveal">
-                <div>
-                    <p class="text-[10px] uppercase tracking-[0.3em] text-obsidian/55 mb-3">03 / Galeri Momen</p>
-                    <h2 class="font-serif text-4xl sm:text-5xl font-medium tracking-tight">Dokumentasi Nuansa Property</h2>
-                </div>
-                <p class="text-[11px] uppercase tracking-[0.2em] text-obsidian/65">
-                    Kurasi Hunian & Lingkungan
-                </p>
-            </div>
+    <!-- ============================================
+         TAUTAN KONTAK & MEDIA SOSIAL
+         KUSTOMISASI: Ganti href sesuai alamat email, WhatsApp, Instagram, & LinkedIn Anda
+         ============================================ -->
+    <div class="mt-9 flex items-center justify-center gap-3 sm:gap-4" aria-label="Tautan kontak dan media sosial">
+      <!-- Email -->
+      <a
+        href="mailto:halo@namabrand.id"
+        aria-label="Kirim Email"
+        title="Email: halo@namabrand.id"
+        class="glass-card p-3 rounded-xl text-slate-600 dark:text-slate-300 hover:text-amber-600 dark:hover:text-amber-400 hover:border-amber-500/40 hover:-translate-y-0.5 transition-all shadow-sm"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+        </svg>
+      </a>
 
-            <div class="w-full bg-obsidian p-3 sm:p-5 rounded-sm shadow-xl group reveal">
-                <div class="w-full aspect-[9/16] overflow-hidden bg-charcoal rounded-sm">
-                    <img
-                        src="https://raw.githubusercontent.com/custom-app-win/nuansaproperty/refs/heads/main/galery1.jpeg"
-                        alt="Dokumentasi Galeri Nuansa Property"
-                        class="w-full h-full object-cover mono-photo"
-                        onerror="this.src='https://placehold.co/900x1600/181818/EAEAEA?text=GALERY+NUANSA+PROPERTY%0A(Rasio+9:16)'"
-                    />
-                </div>
-                <div class="mt-5 px-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-cream">
-                    <p class="font-serif italic text-xl">Nuansa Property Showcase</p>
-                    <p class="text-[11px] text-silver font-light">Pendampingan survei, legalitas, dan serah terima hunian</p>
-                </div>
-            </div>
-        </div>
-    </section>
+      <!-- WhatsApp -->
+      <a
+        href="https://wa.me/6281234567890"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Hubungi via WhatsApp"
+        title="WhatsApp"
+        class="glass-card p-3 rounded-xl text-slate-600 dark:text-slate-300 hover:text-amber-600 dark:hover:text-amber-400 hover:border-amber-500/40 hover:-translate-y-0.5 transition-all shadow-sm"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+        </svg>
+      </a>
 
-    <!-- 5. KALKULATOR SIMULASI KPR INTERAKTIF -->
-    <section id="kpr" class="bg-charcoal text-cream py-24 sm:py-32 px-5 sm:px-8 border-b border-borderdark">
-        <div class="max-w-5xl mx-auto">
-            <div class="text-center max-w-xl mx-auto mb-14 reveal">
-                <p class="text-[10px] uppercase tracking-[0.3em] text-gold mb-3">04 / Perencanaan Finansial</p>
-                <h2 class="font-serif text-4xl sm:text-5xl font-medium tracking-tight mb-3">Simulasi KPR Interaktif</h2>
-                <p class="text-xs sm:text-sm text-silver font-light">
-                    Hitung estimasi cicilan bulanan, pokok pinjaman, dan uang muka sebagai pertimbangan awal sebelum berkonsultasi.
-                </p>
-            </div>
+      <!-- Instagram -->
+      <a
+        href="https://instagram.com/namabrand"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Kunjungi Instagram"
+        title="Instagram"
+        class="glass-card p-3 rounded-xl text-slate-600 dark:text-slate-300 hover:text-amber-600 dark:hover:text-amber-400 hover:border-amber-500/40 hover:-translate-y-0.5 transition-all shadow-sm"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+      </a>
 
-            <div class="bg-obsidian border border-borderdark rounded-sm p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center reveal">
-                <div class="lg:col-span-7 space-y-6">
-                    <div>
-                        <div class="flex justify-between text-xs mb-2">
-                            <label for="hargaProperti" class="uppercase tracking-[0.15em] text-silver">Harga Properti (Rp)</label>
-                            <span id="hargaDisplay" class="font-mono text-gold">Rp 1.000.000.000</span>
-                        </div>
-                        <input type="number" id="hargaProperti" value="1000000000" min="100000000" step="50000000"
-                            class="w-full bg-charcoal border border-borderdark px-4 py-3 text-sm text-cream focus:outline-none focus:border-gold rounded-sm font-mono">
-                    </div>
+      <!-- LinkedIn -->
+      <a
+        href="https://linkedin.com/company/namabrand"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Kunjungi LinkedIn"
+        title="LinkedIn"
+        class="glass-card p-3 rounded-xl text-slate-600 dark:text-slate-300 hover:text-amber-600 dark:hover:text-amber-400 hover:border-amber-500/40 hover:-translate-y-0.5 transition-all shadow-sm"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+          <rect x="2" y="9" width="4" height="12"></rect>
+          <circle cx="4" cy="4" r="2"></circle>
+        </svg>
+      </a>
+    </div>
+  </main>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div>
-                            <label for="dpPersen" class="block text-[10px] uppercase tracking-[0.15em] text-silver mb-2">Uang Muka (%)</label>
-                            <input type="number" id="dpPersen" value="20" min="0" max="90" step="1"
-                                class="w-full bg-charcoal border border-borderdark px-4 py-3 text-sm text-cream focus:outline-none focus:border-gold rounded-sm font-mono">
-                        </div>
-                        <div>
-                            <label for="bungaPersen" class="block text-[10px] uppercase tracking-[0.15em] text-silver mb-2">Bunga (%/Tahun)</label>
-                            <input type="number" id="bungaPersen" value="6.5" min="0.1" max="20" step="0.1"
-                                class="w-full bg-charcoal border border-borderdark px-4 py-3 text-sm text-cream focus:outline-none focus:border-gold rounded-sm font-mono">
-                        </div>
-                        <div>
-                            <label for="tenorTahun" class="block text-[10px] uppercase tracking-[0.15em] text-silver mb-2">Tenor (Tahun)</label>
-                            <input type="number" id="tenorTahun" value="15" min="1" max="30" step="1"
-                                class="w-full bg-charcoal border border-borderdark px-4 py-3 text-sm text-cream focus:outline-none focus:border-gold rounded-sm font-mono">
-                        </div>
-                    </div>
-                </div>
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="w-full max-w-5xl mx-auto px-5 sm:px-8 py-6 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+    <p>&copy; <span id="current-year"></span> <span class="font-medium text-slate-700 dark:text-slate-300">NAMA BRAND</span>. Seluruh hak cipta dilindungi.</p>
+  </footer>
 
-                <div class="lg:col-span-5 bg-charcoal border border-gold/30 p-6 sm:p-8 rounded-sm flex flex-col justify-between text-center lg:text-left">
-                    <div>
-                        <p class="text-[10px] uppercase tracking-[0.25em] text-silver mb-2">Estimasi Cicilan / Bulan</p>
-                        <p id="cicilanResult" class="font-serif text-4xl sm:text-5xl text-cream tracking-tight mb-6">
-                            Rp 6.968.859
-                        </p>
-                    </div>
-                    <div class="border-t border-borderdark pt-4 space-y-2.5 text-xs font-light">
-                        <div class="flex justify-between text-silver">
-                            <span>Total Uang Muka (DP)</span>
-                            <span id="dpResult" class="text-cream font-mono">Rp 200.000.000</span>
-                        </div>
-                        <div class="flex justify-between text-silver">
-                            <span>Pokok Pinjaman</span>
-                            <span id="pokokResult" class="text-cream font-mono">Rp 800.000.000</span>
-                        </div>
-                    </div>
-                    <p class="mt-5 text-[10px] text-silver/60 italic">
-                        *Simulasi menggunakan perhitungan bunga anuitas. Angka aktual menyesuaikan kebijakan bank.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+  <!-- ============================================
+       JAVASCRIPT: Logika Interaktif & Kustomisasi
+       ============================================ -->
+  <script>
+    (function () {
+      'use strict';
 
-    <!-- 6. FORMULIR KONSULTASI WHATSAPP -->
-    <section id="kontak" class="bg-cream text-obsidian py-24 sm:py-32 px-5 sm:px-8">
-        <div class="max-w-4xl mx-auto">
-            <div class="text-center mb-14 reveal">
-                <p class="text-[10px] uppercase tracking-[0.3em] text-obsidian/55 mb-3">05 / Konsultasi & Jadwal</p>
-                <h2 class="font-serif text-4xl sm:text-5xl font-medium tracking-tight mb-4">
-                    Mari Berdiskusi dengan Tenang
-                </h2>
-                <p class="text-xs sm:text-sm text-obsidian/70 max-w-lg mx-auto font-light leading-relaxed">
-                    Lengkapi rincian singkat di bawah ini untuk langsung terhubung ke WhatsApp pribadi <strong>Selviana Nuansa (Nuansa Property)</strong> di <strong>+62 852-1234-1726</strong>.
-                </p>
-            </div>
+      /* -------------------------------------------------
+       * KONFIGURASI MUDAH DIKUSTOMISASI
+       * ------------------------------------------------- */
+      const CONFIG = {
+        daysUntilLaunch: 30,       // Jumlah hari hitung mundur relatif dari waktu halaman dibuka
+        developmentProgress: 78,   // Persentase progres pengembangan (0 - 100)
+      };
 
-            <form id="waForm" class="bg-white border border-borderlight p-6 sm:p-10 rounded-sm shadow-sm space-y-6 reveal">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    <div>
-                        <label for="nama" class="block text-[10px] uppercase tracking-[0.2em] text-obsidian/65 mb-2">Nama Lengkap</label>
-                        <input type="text" id="nama" required placeholder="Contoh: Andi Saputra"
-                            class="w-full bg-cream/60 border border-borderlight px-4 py-3 text-sm text-obsidian focus:outline-none focus:border-obsidian rounded-sm">
-                    </div>
-                    <div>
-                        <label for="kebutuhan" class="block text-[10px] uppercase tracking-[0.2em] text-obsidian/65 mb-2">Kebutuhan Hunian</label>
-                        <select id="kebutuhan"
-                            class="w-full bg-cream/60 border border-borderlight px-4 py-3 text-sm text-obsidian focus:outline-none focus:border-obsidian rounded-sm">
-                            <option value="Konsultasi Pembelian Hunian">Konsultasi Pembelian Hunian</option>
-                            <option value="Analisa Kelayakan & Nilai Investasi">Analisa Kelayakan & Nilai Investasi</option>
-                            <option value="Pendampingan KPR & Negosiasi">Pendampingan KPR & Negosiasi</option>
-                            <option value="Survei & Verifikasi Legalitas">Survei & Verifikasi Legalitas</option>
-                        </select>
-                    </div>
-                </div>
+      /* -------------------------------------------------
+       * 1. TAHUN DINAMIS DI FOOTER
+       * ------------------------------------------------- */
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    <div>
-                        <label for="budget" class="block text-[10px] uppercase tracking-[0.2em] text-obsidian/65 mb-2">Estimasi Budget</label>
-                        <input type="text" id="budget" placeholder="Contoh: Rp 800 Jt – 1,5 M"
-                            class="w-full bg-cream/60 border border-borderlight px-4 py-3 text-sm text-obsidian focus:outline-none focus:border-obsidian rounded-sm">
-                    </div>
-                    <div>
-                        <label for="jadwal" class="block text-[10px] uppercase tracking-[0.2em] text-obsidian/65 mb-2">Preferensi Jadwal Diskusi</label>
-                        <input type="text" id="jadwal" placeholder="Contoh: Akhir pekan / Senin sore"
-                            class="w-full bg-cream/60 border border-borderlight px-4 py-3 text-sm text-obsidian focus:outline-none focus:border-obsidian rounded-sm">
-                    </div>
-                </div>
+      /* -------------------------------------------------
+       * 2. TOGGLE MODE GELAP / MODE TERANG
+       * ------------------------------------------------- */
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const themeLabel = document.getElementById('theme-label');
 
-                <button type="submit"
-                    class="w-full bg-obsidian text-cream py-4 px-6 text-xs uppercase tracking-[0.25em] font-medium hover:bg-charcoal transition-colors inline-flex items-center justify-center gap-2.5 rounded-sm whitespace-nowrap">
-                    <i data-lucide="message-circle" class="w-4 h-4 text-gold shrink-0"></i>
-                    <span>Submit WhatsApp</span>
-                </button>
-                <p id="formNotice" class="text-[11px] text-center text-obsidian/60 hidden"></p>
-            </form>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="bg-obsidian text-cream py-14 px-5 sm:px-8 border-t border-borderdark">
-        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
-            <div class="flex items-center gap-4">
-                <div class="w-14 h-14 rounded-full border border-gold/75 bg-black p-0.5 overflow-hidden shrink-0 flex items-center justify-center">
-                    <img
-                        src="https://raw.githubusercontent.com/custom-app-win/nuansaproperty/refs/heads/main/logo.jpeg"
-                        alt="Logo Nuansa Property"
-                        class="w-full h-full object-cover rounded-full"
-                        onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
-                    >
-                    <svg class="hidden w-full h-full" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Nuansa Property Monogram">
-                        <rect width="100" height="100" fill="#050505"/>
-                        <circle cx="50" cy="50" r="46" fill="none" stroke="#C8A355" stroke-width="2.5"/>
-                        <path d="M35 58 L35 34 L50 45 L50 22 L65 34 L65 58" fill="none" stroke="#C8A355" stroke-width="3" stroke-linejoin="miter"/>
-                        <path d="M44 58 L44 46 L50 41 L56 46 L56 58" fill="none" stroke="#C8A355" stroke-width="2.5"/>
-                        <text x="50" y="72" text-anchor="middle" fill="#FFFFFF" font-family="Playfair Display, serif" font-size="11.5" letter-spacing="2.2" font-weight="600">NUANSA</text>
-                        <line x1="25" y1="80" x2="34" y2="80" stroke="#C8A355" stroke-width="1"/>
-                        <text x="50" y="82.5" text-anchor="middle" fill="#C8A355" font-family="Inter, sans-serif" font-size="5" letter-spacing="2">PROPERTY</text>
-                        <line x1="66" y1="80" x2="75" y2="80" stroke="#C8A355" stroke-width="1"/>
-                    </svg>
-                </div>
-                <div>
-                    <p class="font-serif text-xl tracking-[0.14em]">Selviana Nuansa</p>
-                    <p class="text-[10px] uppercase tracking-[0.22em] text-gold mt-0.5">+62 852-1234-1726</p>
-                </div>
-            </div>
-            <p class="text-[11px] text-silver/75 font-light">
-                &copy; 2026 Selviana Nuansa — Nuansa Property. Pertimbangan Matang Sebelum Membeli Hunian.
-            </p>
-        </div>
-    </footer>
-
-    <!-- Interactive JavaScript -->
-    <script>
-        lucide.createIcons();
-
-        const revealElements = document.querySelectorAll('.reveal');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                }
-            });
-        }, { threshold: 0.12 });
-
-        revealElements.forEach(el => observer.observe(el));
-
-        function formatRupiah(num) {
-            return new Intl.NumberFormat('id-ID', {
-                style: 'currency',
-                currency: 'IDR',
-                maximumFractionDigits: 0
-            }).format(num);
+      function updateThemeLabel() {
+        const isDark = htmlEl.classList.contains('dark');
+        if (themeLabel) {
+          themeLabel.textContent = isDark ? 'Terang' : 'Gelap';
         }
+      }
 
-        const hargaInput = document.getElementById('hargaProperti');
-        const dpInput = document.getElementById('dpPersen');
-        const bungaInput = document.getElementById('bungaPersen');
-        const tenorInput = document.getElementById('tenorTahun');
-
-        function calculateKPR() {
-            const harga = Math.max(0, parseFloat(hargaInput.value) || 0);
-            const dpPersen = Math.min(95, Math.max(0, parseFloat(dpInput.value) || 0));
-            const bungaTahunan = Math.max(0.1, parseFloat(bungaInput.value) || 0.1);
-            const tenorTahun = Math.max(1, parseFloat(tenorInput.value) || 1);
-
-            const dpNominal = harga * (dpPersen / 100);
-            const pokokPinjaman = harga - dpNominal;
-            const bungaBulanan = (bungaTahunan / 100) / 12;
-            const jumlahBulan = tenorTahun * 12;
-
-            let cicilan = 0;
-            if (bungaBulanan > 0) {
-                cicilan = (pokokPinjaman * bungaBulanan * Math.pow(1 + bungaBulanan, jumlahBulan)) /
-                          (Math.pow(1 + bungaBulanan, jumlahBulan) - 1);
-            } else {
-                cicilan = pokokPinjaman / jumlahBulan;
-            }
-
-            document.getElementById('hargaDisplay').textContent = formatRupiah(harga);
-            document.getElementById('dpResult').textContent = formatRupiah(dpNominal);
-            document.getElementById('pokokResult').textContent = formatRupiah(pokokPinjaman);
-            document.getElementById('cicilanResult').textContent = formatRupiah(cicilan);
+      // Muat preferensi tema dari localStorage jika tersedia (default: dark)
+      try {
+        const savedTheme = localStorage.getItem('uc_theme');
+        if (savedTheme === 'light') {
+          htmlEl.classList.remove('dark');
+        } else {
+          htmlEl.classList.add('dark');
         }
+      } catch (e) {
+        // Abaikan jika localStorage diblokir
+      }
+      updateThemeLabel();
 
-        [hargaInput, dpInput, bungaInput, tenorInput].forEach(input => {
-            input.addEventListener('input', calculateKPR);
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+          htmlEl.classList.toggle('dark');
+          const isDark = htmlEl.classList.contains('dark');
+          updateThemeLabel();
+          try {
+            localStorage.setItem('uc_theme', isDark ? 'dark' : 'light');
+          } catch (e) {
+            // Abaikan error penyimpanan
+          }
         });
-        calculateKPR();
+      }
 
-        document.getElementById('waForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const nama = document.getElementById('nama').value.trim();
-            const kebutuhan = document.getElementById('kebutuhan').value;
-            const budget = document.getElementById('budget').value.trim() || 'Belum ditentukan';
-            const jadwal = document.getElementById('jadwal').value.trim() || 'Menyesuaikan jadwal tersedia';
+      /* -------------------------------------------------
+       * 3. HITUNG MUNDUR DINAMIS (30 HARI OTOMATIS)
+       * ------------------------------------------------- */
+      const targetTime = Date.now() + CONFIG.daysUntilLaunch * 24 * 60 * 60 * 1000;
+      const cdDays = document.getElementById('cd-days');
+      const cdHours = document.getElementById('cd-hours');
+      const cdMinutes = document.getElementById('cd-minutes');
+      const cdSeconds = document.getElementById('cd-seconds');
 
-            const mpieNumber = '6285212341726';
-            const message = `Halo Selviana Nuansa (Nuansa Property), saya *${nama}*. Saya ingin berkonsultasi mengenai *${kebutuhan}* dengan estimasi budget *${budget}*. Preferensi jadwal diskusi: *${jadwal}*. Terima kasih.`;
-            const waUrl = `https://wa.me/${mpieNumber}?text=${encodeURIComponent(message)}`;
+      function padZero(num) {
+        return String(num).padStart(2, '0');
+      }
 
-            const notice = document.getElementById('formNotice');
-            notice.textContent = 'Membuka WhatsApp untuk mengirim pesan konsultasi Anda...';
-            notice.classList.remove('hidden');
+      function updateCountdown() {
+        const now = Date.now();
+        const distance = Math.max(0, targetTime - now);
 
-            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        if (cdDays) cdDays.textContent = padZero(days);
+        if (cdHours) cdHours.textContent = padZero(hours);
+        if (cdMinutes) cdMinutes.textContent = padZero(minutes);
+        if (cdSeconds) cdSeconds.textContent = padZero(seconds);
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* -------------------------------------------------
+       * 4. ANIMASI PROGRESS BAR PENGEMBANGAN
+       * ------------------------------------------------- */
+      const progressBar = document.getElementById('progress-bar');
+      const progressLabel = document.getElementById('progress-label');
+
+      const clampedProgress = Math.min(100, Math.max(0, CONFIG.developmentProgress));
+      if (progressLabel) progressLabel.textContent = `${clampedProgress}%`;
+
+      // Jalankan animasi lebar setelah frame pertama agar transisi terlihat mulus
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          if (progressBar) {
+            progressBar.style.width = `${clampedProgress}%`;
+          }
+        }, 120);
+      });
+
+      /* -------------------------------------------------
+       * 5. FORMULIR NOTIFIKASI EMAIL (SIMULASI FRONTEND)
+       * ------------------------------------------------- */
+      const notifyForm = document.getElementById('notify-form');
+      const emailInput = document.getElementById('email-input');
+      const submitBtn = document.getElementById('submit-btn');
+      const formError = document.getElementById('form-error');
+      const formErrorText = document.getElementById('form-error-text');
+      const formSuccess = document.getElementById('form-success');
+      const submittedEmailInfo = document.getElementById('submitted-email-info');
+
+      let isSubscribed = false;
+
+      function isValidEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+      }
+
+      function showError(message) {
+        if (formErrorText) formErrorText.textContent = message;
+        if (formError) formError.classList.remove('hidden');
+        if (emailInput) {
+          emailInput.classList.add('border-rose-500', 'focus:ring-rose-500/40');
+          emailInput.classList.remove('border-slate-300', 'dark:border-slate-700');
+          emailInput.focus();
+        }
+      }
+
+      function clearError() {
+        if (formError) formError.classList.add('hidden');
+        if (emailInput) {
+          emailInput.classList.remove('border-rose-500', 'focus:ring-rose-500/40');
+          emailInput.classList.add('border-slate-300', 'dark:border-slate-700');
+        }
+      }
+
+      if (emailInput) {
+        emailInput.addEventListener('input', () => {
+          if (!isSubscribed) clearError();
         });
-    </script>
+      }
+
+      if (notifyForm) {
+        notifyForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (isSubscribed) return;
+
+          const email = emailInput ? emailInput.value.trim() : '';
+
+          if (!email) {
+            showError('Alamat email tidak boleh kosong.');
+            return;
+          }
+
+          if (!isValidEmail(email)) {
+            showError('Format email tidak valid. Contoh: nama@domain.com');
+            return;
+          }
+
+          clearError();
+          isSubscribed = true;
+
+          // Perbarui UI agar pengguna tidak melakukan submit berulang
+          if (notifyForm) notifyForm.classList.add('hidden');
+          if (submittedEmailInfo) {
+            submittedEmailInfo.textContent = `Kami akan mengirim pemberitahuan ke ${email} begitu situs resmi diluncurkan.`;
+          }
+          if (formSuccess) formSuccess.classList.remove('hidden');
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
