@@ -117,10 +117,10 @@
                 <a href="#layanan" class="hover:text-cream transition-colors">Layanan</a>
                 <a href="#galeri" class="hover:text-cream transition-colors">Galeri</a>
                 <a href="#kpr" class="hover:text-cream transition-colors">Simulasi KPR</a>
-                <a href="#kontak" class="text-obsidian bg-cream px-5 py-2.5 hover:bg-gold hover:text-obsidian transition-all rounded-sm font-medium">Konsultasi</a>
+                <a href="#kontak" class="text-obsidian bg-cream px-5 py-2.5 hover:bg-gold hover:text-obsidian transition-all rounded-sm font-medium whitespace-nowrap">Konsultasi</a>
             </nav>
 
-            <a href="#kontak" class="md:hidden text-[10px] uppercase tracking-[0.2em] text-obsidian bg-cream px-3.5 py-2 rounded-sm font-medium">
+            <a href="#kontak" class="md:hidden text-[10px] uppercase tracking-[0.2em] text-obsidian bg-cream px-3.5 py-2 rounded-sm font-medium whitespace-nowrap">
                 Konsultasi
             </a>
         </div>
@@ -135,7 +135,7 @@
             </div>
         </div>
 
-        <div class="relative z-10 max-w-5xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+        <div class="relative z-10 max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
             <!-- Left: Editorial Typography -->
             <div class="lg:col-span-6 text-center lg:text-left order-2 lg:order-1 reveal">
                 <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.35em] text-gold mb-4 flex items-center justify-center lg:justify-start gap-3">
@@ -153,19 +153,19 @@
                 </p>
 
                 <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                    <a href="#filosofi" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-cream text-obsidian px-8 py-3.5 text-xs uppercase tracking-[0.2em] font-medium hover:bg-gold hover:text-obsidian transition-colors rounded-sm">
+                    <a href="#filosofi" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-cream text-obsidian px-8 py-3.5 text-xs uppercase tracking-[0.2em] font-medium hover:bg-gold hover:text-obsidian transition-colors rounded-sm whitespace-nowrap">
                         <span>Kenali Pendekatan Kami</span>
-                        <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+                        <i data-lucide="arrow-down" class="w-3.5 h-3.5 shrink-0"></i>
                     </a>
-                    <a href="#kontak" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-borderdark text-cream px-7 py-3.5 text-xs uppercase tracking-[0.2em] hover:border-gold hover:text-gold transition-colors rounded-sm">
+                    <a href="#kontak" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-borderdark text-cream px-7 py-3.5 text-xs uppercase tracking-[0.2em] hover:border-gold hover:text-gold transition-colors rounded-sm whitespace-nowrap">
                         <span>Jadwalkan Diskusi</span>
                     </a>
                 </div>
             </div>
 
-            <!-- Right: Full 9:16 Monochrome Portrait (No White Frame) -->
-            <div class="lg:col-span-6 flex flex-col items-center order-1 lg:order-2 reveal">
-                <div class="w-full max-w-[300px] sm:max-w-[340px] aspect-[9/16] bg-charcoal border border-gold/30 rounded-sm overflow-hidden relative shadow-2xl group">
+            <!-- Right: Fit-to-Wide 9:16 Monochrome Portrait -->
+            <div class="lg:col-span-6 w-full order-1 lg:order-2 reveal">
+                <div class="w-full aspect-[9/16] bg-charcoal border border-gold/30 rounded-sm overflow-hidden relative shadow-2xl group">
                     <img
                         src="https://raw.githubusercontent.com/custom-app-win/nuansaproperty/refs/heads/main/poto.jpeg"
                         alt="Selviana Nuansa — Nuansa Property & Konsultan Properti Profesional"
@@ -173,9 +173,9 @@
                         onerror="this.src='https://placehold.co/900x1600/181818/EAEAEA?text=SELVIANA+NUANSA%0A(Rasio+9:16)'"
                     />
                     <div class="absolute inset-0 bg-gradient-to-t from-obsidian/70 via-transparent to-transparent pointer-events-none"></div>
-                    <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between text-cream">
-                        <span class="font-serif italic text-lg leading-none">Selviana Nuansa</span>
-                        <span class="text-[9px] uppercase tracking-[0.25em] text-gold">Nuansa Property</span>
+                    <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between text-cream">
+                        <span class="font-serif italic text-xl leading-none">Selviana Nuansa</span>
+                        <span class="text-[10px] uppercase tracking-[0.25em] text-gold">Nuansa Property</span>
                     </div>
                 </div>
             </div>
@@ -297,9 +297,9 @@
         </div>
     </section>
 
-    <!-- 4. GALERI SECTION -->
+    <!-- 4. GALERI SECTION (Fit-to-Wide 9:16 Showcase) -->
     <section id="galeri" class="bg-cream text-obsidian py-24 sm:py-32 px-5 sm:px-8 border-y border-borderlight overflow-hidden">
-        <div class="max-w-5xl mx-auto">
+        <div class="max-w-6xl mx-auto">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4 reveal">
                 <div>
                     <p class="text-[10px] uppercase tracking-[0.3em] text-obsidian/55 mb-3">03 / Galeri Momen</p>
@@ -310,16 +310,16 @@
                 </p>
             </div>
 
-            <div class="bg-obsidian p-4 sm:p-6 rounded-sm shadow-xl group reveal">
-                <div class="aspect-[16/9] w-full overflow-hidden bg-charcoal rounded-sm">
+            <div class="w-full bg-obsidian p-3 sm:p-5 rounded-sm shadow-xl group reveal">
+                <div class="w-full aspect-[9/16] overflow-hidden bg-charcoal rounded-sm">
                     <img
                         src="https://raw.githubusercontent.com/custom-app-win/nuansaproperty/refs/heads/main/galery1.jpeg"
                         alt="Dokumentasi Galeri Nuansa Property"
                         class="w-full h-full object-cover mono-photo"
-                        onerror="this.src='https://placehold.co/1280x720/181818/EAEAEA?text=GALERY+NUANSA+PROPERTY'"
+                        onerror="this.src='https://placehold.co/900x1600/181818/EAEAEA?text=GALERY+NUANSA+PROPERTY%0A(Rasio+9:16)'"
                     />
                 </div>
-                <div class="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-cream">
+                <div class="mt-5 px-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-cream">
                     <p class="font-serif italic text-xl">Nuansa Property Showcase</p>
                     <p class="text-[11px] text-silver font-light">Pendampingan survei, legalitas, dan serah terima hunian</p>
                 </div>
@@ -439,9 +439,9 @@
                 </div>
 
                 <button type="submit"
-                    class="w-full bg-obsidian text-cream py-4 text-xs uppercase tracking-[0.25em] font-medium hover:bg-charcoal transition-colors flex items-center justify-center gap-3 rounded-sm">
-                    <i data-lucide="message-circle" class="w-4 h-4 text-gold"></i>
-                    <span>Kirim Konsultasi via WhatsApp</span>
+                    class="w-full bg-obsidian text-cream py-4 px-6 text-xs uppercase tracking-[0.25em] font-medium hover:bg-charcoal transition-colors inline-flex items-center justify-center gap-2.5 rounded-sm whitespace-nowrap">
+                    <i data-lucide="message-circle" class="w-4 h-4 text-gold shrink-0"></i>
+                    <span>Submit WhatsApp</span>
                 </button>
                 <p id="formNotice" class="text-[11px] text-center text-obsidian/60 hidden"></p>
             </form>
